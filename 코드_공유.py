@@ -31,6 +31,22 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 ####### A 작업자 작업 수행 #######
 
 ''' 코드 작성 바랍니다 '''
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import GridSearchCV # 누락 방지
+
+dt = DecisionTreeClassifier(random_state=42)
+
+# 주의: 여기서는 A 작업자 초기 설정값만 넣습니다!
+dt_params = {
+    'criterion': ['gini', 'entropy'],
+    'max_depth': [2, 5],              # 초기값
+    'min_samples_split': [2, 10],     # 초기값
+    'min_samples_leaf': [1, 2, 4]
+}
+
+dt_grid = GridSearchCV(dt, dt_params, cv=5, scoring='accuracy')
+dt_grid.fit(X_train, y_train)
+best_dt = dt_grid.best_estimator_  # 최종 모델
 
 
 
