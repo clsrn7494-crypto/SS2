@@ -38,3 +38,15 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 
 ''' 코드 작성 바랍니다 '''
 
+# 1. 모델 및 하이퍼파라미터 설정 (B작업자 지침 기준)
+xgb = XGBClassifier(random_state=42, eval_metric='mlogloss')
+xgb_params = {
+    'max_depth': [3, 5, 7, 9, 15],
+    'learning_rate': [0.1, 0.01, 0.001],
+    'n_estimators': [50, 100, 200, 300]
+}
+
+# 2. GridSearchCV 수행
+xgb_grid = GridSearchCV(xgb, xgb_params, cv=5, scoring='accuracy')
+xgb_grid.fit(X_train, y_train)
+best_xgb = xgb_grid.best_estimator_ # 최종 모델
