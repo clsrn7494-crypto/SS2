@@ -39,8 +39,8 @@ dt = DecisionTreeClassifier(random_state=42)
 # 주의: 여기서는 A 작업자 초기 설정값만 넣습니다!
 dt_params = {
     'criterion': ['gini', 'entropy'],
-    'max_depth': [2, 5],              # 초기값
-    'min_samples_split': [2, 10],     # 초기값
+    'max_depth': [2, 3, 4, 5],        # 2, 5에서 [2, 3, 4, 5]로 확장
+    'min_samples_split': [2, 5, 10],  # 2, 10에서 [2, 5, 10]로 확장
     'min_samples_leaf': [1, 2, 4]
 }
 
